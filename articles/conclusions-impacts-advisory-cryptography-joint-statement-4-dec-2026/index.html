@@ -435,6 +435,22 @@
       </ul>
 
       <div>
+        <canvas id="canvas" content="drawable">
+        <ul id="checklist" drawable class="checklist">
+        <li><label><input type="checkbox" /><span>Are you self-terminating TLS connections?</span></label></li>
+        <li><label><input type="checkbox" /><span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
+        <li><label><input type="checkbox" /><span>Do you roll your own crypto?</span></label></li>
+        <li><label><input type="checkbox" /><span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
+        <li><label><input type="checkbox" /><span>Are you encrypting passwords, rather than hashing them?</span></label></li>
+        <li><label><input type="checkbox" /><span>Are you doing key derivation?</span></label></li>
+        <li><label><input type="checkbox" /><span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
+        <li><label><input type="checkbox" /><span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
+        <li><label><input type="checkbox" /><span>Are you storing OAuth tokens or API keys?</span></label></li>
+        </ul>
+        </canvas>
+      </div>
+
+      <div>
         <button class="linkbutton noprint" onclick="window.print()">Print Answers / Export as PDF</button>
       </div>
 
