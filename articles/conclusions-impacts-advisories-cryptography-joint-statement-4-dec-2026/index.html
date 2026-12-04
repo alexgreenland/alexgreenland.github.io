@@ -228,6 +228,13 @@
       .export-only {
         display: none;
       }
+
+      .article-page-qr-code {
+        .qr-code-container img {
+          width: 10rem;
+          height: 10rem;
+        }
+      }
       
       @media print {
         html, body {
@@ -277,8 +284,16 @@
         }
       }
 
-      .checklist-export-header {
+      #checklist-export-header {
         margin-bottom: 1em;
+      }
+
+      #checklist-export-header {
+        .qr-code-container {
+          img {
+            width: 5rem;
+            height: 5rem;
+        }
       }
 
       .export-mode {
@@ -469,6 +484,9 @@
             <strong>A2.2. Checklist for CISOs, developers and IT teams</strong>
           </div>
           <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
+          <div class="qr-code-container">
+            <img src="page-qr-code.svg" />
+          </div>
           <br />
         </div>
         <ul id="checklist" class="checklist">
@@ -617,6 +635,15 @@
           X (Twitter): <a href="https://x.com/ajrgd">@ajrgd</a><br />
           LinkedIn: <a href="https://www.linkedin.com/in/agreenland/">Alex Greenland</a>
         </p>
+      </div>
+
+      <div class="article-page-qr-code">
+        <p>
+          Scan this QR code to visit this page on another device.
+        </p>
+        <div class="qr-code-container">
+          <img src="page-qr-code.svg" />
+        </div>
       </div>
 
       
