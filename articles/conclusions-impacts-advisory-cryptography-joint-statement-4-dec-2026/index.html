@@ -67,11 +67,8 @@
       
       <p class="lead">
         4 December 2026<br /><br />
-        Alex Greenland <br />
-        CEO & co-founder, <a href="https://epihq.com">Epi Security</a>
+        <a href="https://alexgreenland.com/"><strong>Alex Greenland</strong></a> (CEO & co-founder, <a href="https://epihq.com">Epi Security</a>)
       </p>
-
-      4 December 2026
 
       <p class="lead">
         Don't panic! Here's my FUD-free and marketing-free conclusions of the joint statement of 2<sup>nd</sup> December on encryption, cryptography, post-quantum and post-AI crypto, with the impacts and next steps — for organisations and developers (§A2), and consumers (§A3). 
@@ -85,9 +82,11 @@
 
       <p>
         Overall, as the NSA, CISA and NCSC report, there is no imminent danger for your personal data, secure communications and business continuity.
-        
+      </p>
+      <p>
         Current state-of-the-art encryption, key negotiation and digital signatures that use RSA, ECC and D-H are still safe, hard to break, and have not been broadly defeated. 
-        
+      </p>
+      <p>
         Government cybersecurity agencies are urging providers of critical national infrastructure and organisations more widely to upgrade their encryption algorithms and protocols to post-quantum cryptography (PQC), to maintain confidentiality and integrity in the years ahead.
       </p>
       
@@ -95,38 +94,47 @@
 
       <p>
         If you are an organisation, you are running internet services — websites, email, apps and platforms. Anything running over the internet uses encryption, often TLS. The cipher suites can vary per application and protocol. It is your responsibility to catalogue and audit your services to ensure they use quantum-safe cryptography. Depending on your threat posture and use of managed cloud services or serverless platforms, a lot of this work can be simple and delegated.
-        
+      </p>
+      <p>
         Follow the recommendations of the NCSC in the UK, and the CISA, NSA and NIST in the US.
-        
+      </p>
+      <p>
         The joint statement mostly impacts public-key (asymmetric) cryptography (encryption and verification with no pre-shared key), challenging the long-held intractable mathematical problems of integer factorisation, discrete logarithms and elliptic-curve discrete logarithms, which are not quantum-safe — they are not hard problems for quantum computing and they are vulnerable against future efficient quantum machines. This covers RSA, Diffie–Hellman, DSA, elliptic-curve cryptography (ECC), ECDSA, ECDH, EdDSA, ElGamal (PGP, GnuPG), PAKE, TLS, PKI, S/MIME (RSA), SSH, EMV (credit cards and smart cards).
-        
+      </p>
+      <p>
         Symmetric cryptography, including AES, is mostly unaffected by this statement and is still highly secure, particularly with larger key sizes. However, public-key cryptography like RSA and ECC is often used to negotiate long-term shared keys and session keys for AES. 
-
       </p>
       
-      A2.1. Impacted Internet Protocols & Security Features
-      
+      <h2>A2.1. Impacted Internet Protocols & Security Features</h2>
+
+      <p>
       Here are some of the most significant internet protocols and security features which are not secure long-term until they are widely upgraded to post-quantum cryptography (PQC):
+      </p>
       
-      • Passkeys — often elliptic-curve (ECC) keys with ECDSA or EdDSA. These algorithms are not quantum-safe.
+      <ul>
+        <li>Passkeys — often elliptic-curve (ECC) keys with ECDSA or EdDSA. These algorithms are not quantum-safe.</li>
+        
+        <li>FIDO/U2F security keys — often ECC keys with ECDSA.</li>
+        
+        <li>GitHub & NPM Trusted Publishing — bidirectional OIDC trust relationship established between GitHub and NPM, scoped to your repo and library. Requires absolute and rigid enforcement from both providers: GitHub and NPM. Depends solely on HTTPS, with no shared secrets. I still prefer to use tightly scoped NPM auth tokens for shared secrets, on top of HTTPS.</li>
+        
+        <li>OpenID Connect (OIDC) trust relationships — depends on HTTPS, public-key cryptography, and provider-specific config and adherence. For example, between GitHub Actions CI and AWS with the default auth configuration. Depends solely on HTTPS, with no shared secrets.</li>
+        
+        <li>JWTs — Widely used for cryptographically signed stateless auth between APIs and clients. Often signed with RSA or ECC.</li>
+        
+        <li>SSH — often ECC and RSA SSH keys, with authentication and encryption typically provided through EdDSA, ECDSA or RSA. DH or ECDH is used for key exchange. None of these algorithms are quantum-safe.</li>
+        
+        <li>Kubernetes Mutual TLS (mTLS) — often ECC or RSA key exchange.</li>
+        
+        <li>TLS — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.</li>
+      </ul>
+
       
-      • FIDO/U2F security keys — often ECC keys with ECDSA.
-      
-      • GitHub & NPM Trusted Publishing — bidirectional OIDC trust relationship established between GitHub and NPM, scoped to your repo and library. Requires absolute and rigid enforcement from both providers: GitHub and NPM. Depends solely on HTTPS, with no shared secrets. I still prefer to use tightly scoped NPM auth tokens for shared secrets, on top of HTTPS.
-      
-      • OpenID Connect (OIDC) trust relationships — depends on HTTPS, public-key cryptography, and provider-specific config and adherence. For example, between GitHub Actions CI and AWS with the default auth configuration. Depends solely on HTTPS, with no shared secrets.
-      
-      • JWTs — Widely used for cryptographically signed stateless auth between APIs and clients. Often signed with RSA or ECC.
-      
-      • SSH — often ECC and RSA SSH keys, with authentication and encryption typically provided through EdDSA, ECDSA or RSA. DH or ECDH is used for key exchange. None of these algorithms are quantum-safe.
-      
-      • Kubernetes Mutual TLS (mTLS) — often ECC or RSA key exchange.
-      
-      • TLS — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.
-      
-      A2.2. Checklist for CISOs, developers and IT teams
-      
-      CISOs and teams should inspect and catalogue their infrastructure. Here's a starter checklist: 
+      <h2>A2.2. Checklist for CISOs, developers and IT teams</h2>
+
+      <p>
+        CISOs and teams should inspect and catalogue their infrastructure. Here's a starter checklist: 
+      </p>
       
       ○ Are you self-terminating TLS connections?
       ○ Do you select specific cipher suites or cryptographic algorithms?
