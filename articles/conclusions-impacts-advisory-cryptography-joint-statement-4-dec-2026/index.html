@@ -160,6 +160,10 @@
         margin-right: 0.2em;
       }
 
+      .printonly {
+        display: none;
+      }
+
       @media print {
         body {
           line-height: 1.5;
@@ -193,6 +197,10 @@
 
         .noprint {
           display: none;
+        }
+
+        .printonly {
+          display: unset;
         }
       }
     </style>
@@ -315,7 +323,7 @@
       <h3>A2.2. Checklist for CISOs, developers and IT teams</h3>
 
       <p>
-        CISOs and teams should inspect and catalogue their infrastructure. Here's a starter checklist (interactive): 
+        CISOs and teams should inspect and catalogue their infrastructure. Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
       </p>
 
       <div>
