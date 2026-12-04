@@ -66,9 +66,178 @@
       
       
       <p class="lead">
-        Report and demo by Alex Greenland, Epi Security (<a href="https://epihq.com">epihq.com</a>)
-        
+        4 December 2026<br /><br />
+        Alex Greenland <br />
+        CEO & co-founder, <a href="https://epihq.com">Epi Security</a>
       </p>
+
+      4 December 2026
+
+      <p class="lead">
+        Don't panic! Here's my FUD-free and marketing-free conclusions of the joint statement of 2<sup>nd</sup> December on encryption, cryptography, post-quantum and post-AI crypto, with the impacts and next steps — for organisations and developers (§A2), and consumers (§A3). 
+      </p>
+
+      <p>
+        <em>This report is provided as-is, as a public service on a best-effort basis, without warranties.</em>
+      </p>
+      
+      <h2>A1. High-level Summary</h2>
+
+      <p>
+        Overall, as the NSA, CISA and NCSC report, there is no imminent danger for your personal data, secure communications and business continuity.
+        
+        Current state-of-the-art encryption, key negotiation and digital signatures that use RSA, ECC and D-H are still safe, hard to break, and have not been broadly defeated. 
+        
+        Government cybersecurity agencies are urging providers of critical national infrastructure and organisations more widely to upgrade their encryption algorithms and protocols to post-quantum cryptography (PQC), to maintain confidentiality and integrity in the years ahead.
+      </p>
+      
+      <h2>A2. Advice for Organisations and Developers</h2>
+
+      <p>
+        If you are an organisation, you are running internet services — websites, email, apps and platforms. Anything running over the internet uses encryption, often TLS. The cipher suites can vary per application and protocol. It is your responsibility to catalogue and audit your services to ensure they use quantum-safe cryptography. Depending on your threat posture and use of managed cloud services or serverless platforms, a lot of this work can be simple and delegated.
+        
+        Follow the recommendations of the NCSC in the UK, and the CISA, NSA and NIST in the US.
+        
+        The joint statement mostly impacts public-key (asymmetric) cryptography (encryption and verification with no pre-shared key), challenging the long-held intractable mathematical problems of integer factorisation, discrete logarithms and elliptic-curve discrete logarithms, which are not quantum-safe — they are not hard problems for quantum computing and they are vulnerable against future efficient quantum machines. This covers RSA, Diffie–Hellman, DSA, elliptic-curve cryptography (ECC), ECDSA, ECDH, EdDSA, ElGamal (PGP, GnuPG), PAKE, TLS, PKI, S/MIME (RSA), SSH, EMV (credit cards and smart cards).
+        
+        Symmetric cryptography, including AES, is mostly unaffected by this statement and is still highly secure, particularly with larger key sizes. However, public-key cryptography like RSA and ECC is often used to negotiate long-term shared keys and session keys for AES. 
+
+      </p>
+      
+      A2.1. Impacted Internet Protocols & Security Features
+      
+      Here are some of the most significant internet protocols and security features which are not secure long-term until they are widely upgraded to post-quantum cryptography (PQC):
+      
+      • Passkeys — often elliptic-curve (ECC) keys with ECDSA or EdDSA. These algorithms are not quantum-safe.
+      
+      • FIDO/U2F security keys — often ECC keys with ECDSA.
+      
+      • GitHub & NPM Trusted Publishing — bidirectional OIDC trust relationship established between GitHub and NPM, scoped to your repo and library. Requires absolute and rigid enforcement from both providers: GitHub and NPM. Depends solely on HTTPS, with no shared secrets. I still prefer to use tightly scoped NPM auth tokens for shared secrets, on top of HTTPS.
+      
+      • OpenID Connect (OIDC) trust relationships — depends on HTTPS, public-key cryptography, and provider-specific config and adherence. For example, between GitHub Actions CI and AWS with the default auth configuration. Depends solely on HTTPS, with no shared secrets.
+      
+      • JWTs — Widely used for cryptographically signed stateless auth between APIs and clients. Often signed with RSA or ECC.
+      
+      • SSH — often ECC and RSA SSH keys, with authentication and encryption typically provided through EdDSA, ECDSA or RSA. DH or ECDH is used for key exchange. None of these algorithms are quantum-safe.
+      
+      • Kubernetes Mutual TLS (mTLS) — often ECC or RSA key exchange.
+      
+      • TLS — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.
+      
+      A2.2. Checklist for CISOs, developers and IT teams
+      
+      CISOs and teams should inspect and catalogue their infrastructure. Here's a starter checklist: 
+      
+      ○ Are you self-terminating TLS connections?
+      ○ Do you select specific cipher suites or cryptographic algorithms?
+      ○ Do you roll your own crypto?
+      ○ Do you use public-key cryptography for encryption, signatures or key negotiation?
+      ○ Are you encrypting passwords, rather than hashing them? 
+      ○ Are you doing key derivation?
+      ○ Do you accept passkey login and are you handling passkey public keys?
+      ○ Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys? 
+      ○ Are you storing OAuth tokens or API keys?
+      ○ Are you running an OAuth or OpenID Connect (OIDC) authorisation server? 
+      ○ Are you running an SSO or SAML provider?
+      ○ Are you an OAuth or OIDC client?
+      ○ Are you running CI/CD builds and deployments?
+      ○ Are you relying on GitHub/NPM Trusted Publishing?
+      ○ Are you running an API?
+      ○ Are you creating JWTs, auth tokens or session cookies?
+      ○ Are you signing data in responses?
+      ○ Are you doing code signing?
+      ○ Are you using Kubernetes or Docker? 
+      ○ Are you running or hosting sandboxes? 
+      ○ Are you encrypting secrets?
+      ○ Are you doing on-prem deployments? 
+      ○ Are you running a user messaging platform? 
+      ○ Are you running a password manager, particularly with team access and shared vaults? 
+      ○ Are you running a code provenance, code signing, trusted publishing or supply chain platform? 
+      ○ Are you handling user content (UGC)? 
+      ○ Are you encrypting or storing customer data? 
+      ○ Do you use SSH to access machines and production systems? 
+      
+      If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
+      
+      A2.3. Upgrade to quantum-safe encryption and signing
+      
+      To upgrade your encryption, signing and verification suites, use post-quantum cryptography algorithms standardised and approved by NIST. 
+      
+      NIST-recommended PQC algorithms include:
+      - ML-KEM (Kyber) for lattice-based key encapsulation as part of general encryption
+      - ML-DSA (Dilithium) for lattice-based signatures
+      - SLH-DSA (SPHINCS+) for hash-based signatures
+      
+      Sidenote: the recent Anthropic-led research into lattice-based PQC attacks found they needed enormous out-of-reach computing power, on the order of 2¹⁰⁰⁰ quantum operations, much higher than the target of 2¹²⁸ quantum operations, and so, these theoretical lattice PQC attacks are currently vastly infeasible to exploit.
+      
+      Migrate to PQC encryption as a priority especially for data that is particularly sensitive or will be held for a long time, to guard against "harvest now, decrypt later" attacks.
+      
+      A2.4. Prefer managed cloud services and serverless platforms
+      
+      I recommend using managed cloud services and serverless platforms where possible. With these approaches, servers exist, but you don't have to manage them. This includes: Microsoft 365, Google Workspace, AWS Lambda, AWS DynamoDB, S3, CloudFront, Google Cloud Run, Azure Functions, Cloudflare Workers, Vercel Functions, Slack, Microsoft Teams etc.
+      
+      If you're not managing servers, the responsibility for patching lies predominately with the provider. With serverless cloud services, the cloud provider terminates TLS connections before requests arrive in your application, so they are responsible for HTTPS cipher suites and TLS security.
+      
+      If you're using managed e-commerce, marketing and customer support platforms — such as Shopify, Zendesk, Intercom, Stripe Checkout, PayPal, Instagram, Facebook, X, Salesforce, Mailchimp, HubSpot, Klaviyo etc. — the platforms manage the infrastructure, core data protection, encryption at rest and encryption in transit.
+      
+      If you're hosting your website or news site with WordPress, I recommend using a managed WordPress platform rather than your own server. 
+      
+      I recommend using managed login, SSO and identity provider platforms — for your end users and employees. Auth0, Okta, Microsoft Entra (AD) and AWS Cognito are good because you are not managing your own login servers, you're not hashing credentials yourself, and you're not touching user passwords, so there's less to go wrong.
+      
+      Managed serverless platforms are generally safer for supply chain security, too.
+      
+      --
+      
+      A3. Advice for Consumers and Public
+      
+      If you're a member of the public, there is nothing for you to do immediately. Don't panic or be alarmed. There is no imminent threat to your personal data and accounts.
+      
+      If you are a user of internet services, no action is needed. You can choose providers as you wish, and you can petition them for features and improved security practices, but it is not your responsibility to secure the services hosted and provided to you.
+      
+      Many end-to-end encrypted (e2ee) and zero-knowledge encrypted apps for secure messaging and password management, like WhatsApp, Signal and 1Password, do not rely on transport security (TLS) or HTTPS. They design and run well-defined core cryptosystems in the application layer — with session keys, customer keys and password-based key derivation.
+      
+      WhatsApp and Signal build a cryptosystem with perfect forward secrecy, by creating ephemeral symmetric encryption keys per session (time window or message set). This defends against "harvest now, decrypt later" attacks, protecting past conversations, even if a long-term secret used for session key negotiation is compromised. If one session key is compromised, it can only be used to decrypt messages in that specific session.
+      
+      Many device platforms delivering software updates do not rely on HTTPS either. They digitally sign and verify their software on the device with hardware-bound (TPM) keys. We should ensure they use quantum-safe digital signatures for continued integrity of operating systems.
+      
+      Users should keep their devices and browsers up to date by regularly and promptly installing the latest software and security updates. 
+      
+      Routine software updates can be released as often as once a week or once a month. Critical updates arrive ad hoc when a vendor sees active exploitation or a serious threat. Update your OS and browsers when prompted.
+      
+      If you haven't checked in a while, go to your OS software update screen in device settings, and also check your browser update screen. Check that your OS and browser version are still supported with security updates, not end-of-life (EOL). Vendors do not generally support devices with updates if they are more than 7-10 years old.
+      
+      On iOS, macOS and iPadOS, you should be on a version that starts with "27" and it should say you are up to date. For Windows, you should be on the latest version of Windows 11.
+      
+      
+      References
+      
+      https://www.nist.gov/pqc
+      
+      https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
+      
+      https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms
+      
+      https://csrc.nist.gov/projects/post-quantum-cryptography
+      
+      https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+      
+      https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+      
+      https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+      
+      https://www.cisa.gov/topics/risk-management/quantum
+      
+      https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+      
+      https://cirg.org/statements/1/
+      
+      https://github.com/anthropics/formal-math/tree/main/lattices
+
+
+
+
+
+      
     
     </div>
     
