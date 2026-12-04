@@ -45,12 +45,21 @@
         padding-bottom: 1rem;
       }
 
-      ul.checklist li:before {
+      ul.checklist li {
+        list-style-type: '○';
+        padding-inline-start: 1ch;
+      }
+
+      ul.checklist li::marker {
+        font-size: 2rem;
+      }
+
+      /* ul.checklist li:before {
         content: "○";
         font-size: 2rem;
         vertical-align: middle;
         line-height: 1rem;
-      }
+      } */
   
       img {
         width: 100%;
