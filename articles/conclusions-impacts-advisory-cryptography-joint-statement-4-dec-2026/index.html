@@ -316,21 +316,21 @@
       </p>
       
       <ul>
-        <li>Passkeys — often elliptic-curve (ECC) keys with ECDSA or EdDSA. These algorithms are not quantum-safe.</li>
+        <li><strong>Passkeys</strong> — often elliptic-curve (ECC) keys with ECDSA or EdDSA. These algorithms are not quantum-safe.</li>
         
-        <li>FIDO/U2F security keys — often ECC keys with ECDSA.</li>
+        <li><strong>FIDO/U2F security keys</strong> — often ECC keys with ECDSA.</li>
         
-        <li>GitHub & NPM Trusted Publishing — bidirectional OIDC trust relationship established between GitHub and NPM, scoped to your repo and library. Requires absolute and rigid enforcement from both providers: GitHub and NPM. Depends solely on HTTPS, with no shared secrets. I still prefer to use tightly scoped NPM auth tokens for shared secrets, on top of HTTPS.</li>
+        <li><strong>GitHub & NPM Trusted Publishing</strong> — bidirectional OIDC trust relationship established between GitHub and NPM, scoped to your repo and library. Requires absolute and rigid enforcement from both providers: GitHub and NPM. Depends solely on HTTPS, with no shared secrets. I still prefer to use tightly scoped NPM auth tokens for shared secrets, on top of HTTPS.</li>
         
-        <li>OpenID Connect (OIDC) trust relationships — depends on HTTPS, public-key cryptography, and provider-specific config and adherence. For example, between GitHub Actions CI and AWS with the default auth configuration. Depends solely on HTTPS, with no shared secrets.</li>
+        <li><strong>OpenID Connect (OIDC) trust relationships</strong> — depends on HTTPS, public-key cryptography, and provider-specific config and adherence. For example, between GitHub Actions CI and AWS with the default auth configuration. Depends solely on HTTPS, with no shared secrets.</li>
         
-        <li>JWTs — Widely used for cryptographically signed stateless auth between APIs and clients. Often signed with RSA or ECC.</li>
+        <li><strong>JWTs</strong> — Widely used for cryptographically signed stateless auth between APIs and clients. Often signed with RSA or ECC.</li>
         
-        <li>SSH — often ECC and RSA SSH keys, with authentication and encryption typically provided through EdDSA, ECDSA or RSA. DH or ECDH is used for key exchange. None of these algorithms are quantum-safe.</li>
+        <li><strong>SSH</strong> — often ECC and RSA SSH keys, with authentication and encryption typically provided through EdDSA, ECDSA or RSA. DH or ECDH is used for key exchange. None of these algorithms are quantum-safe.</li>
         
-        <li>Kubernetes Mutual TLS (mTLS) — often ECC or RSA key exchange.</li>
+        <li><strong>Kubernetes Mutual TLS (mTLS)</strong> — often ECC or RSA key exchange.</li>
         
-        <li>TLS — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.</li>
+        <li><strong>TLS</strong> — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.</li>
       </ul>
 
       <div class="page-break"></div>
