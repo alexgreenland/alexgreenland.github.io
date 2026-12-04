@@ -199,6 +199,10 @@
         display: none;
       }
 
+      .hidden {
+        display: none;
+      }
+
       .section-marker {
         position: relative;
         top: -2rem;
@@ -289,6 +293,10 @@
 
         .export-only {
           display: block;
+        }
+
+        .no-export {
+          display: none;
         }
       }
     </style>
@@ -444,34 +452,34 @@
           <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
         </div>
         <ul id="checklist" class="checklist">
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you self-terminating TLS connections?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you roll your own crypto?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting passwords, rather than hashing them?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing key derivation?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you storing OAuth tokens or API keys?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an SSO or SAML provider?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you an OAuth or OIDC client?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running CI/CD builds and deployments?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you relying on GitHub/NPM Trusted Publishing?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an API?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you creating JWTs, auth tokens or session cookies?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you signing data in responses?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing code signing?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you using Kubernetes or Docker?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running or hosting sandboxes?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting secrets?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing on-prem deployments?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a user messaging platform?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a password manager, particularly with team access and shared vaults?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you handling user content (UGC)?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting or storing customer data?</span></label></li>
-          <li><label><input type="checkbox" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you use SSH to access machines and production systems?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you self-terminating TLS connections?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you roll your own crypto?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting passwords, rather than hashing them?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing key derivation?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you storing OAuth tokens or API keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an SSO or SAML provider?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you an OAuth or OIDC client?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running CI/CD builds and deployments?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you relying on GitHub/NPM Trusted Publishing?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running an API?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you creating JWTs, auth tokens or session cookies?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you signing data in responses?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing code signing?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you using Kubernetes or Docker?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running or hosting sandboxes?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting secrets?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you doing on-prem deployments?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a user messaging platform?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a password manager, particularly with team access and shared vaults?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you handling user content (UGC)?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you encrypting or storing customer data?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Do you use SSH to access machines and production systems?</span></label></li>
         </ul>
       </div>
 
@@ -624,7 +632,7 @@
 
     </div>
     <script>
-      const doExport = (type) => {
+      const doExport = (type, callback) => {
         const checklistContainer = document.querySelector('#checklist-container')
         
         html2canvas(checklistContainer).then((canvas) => {
@@ -642,6 +650,8 @@
             } else {
               window.open(url)
             }
+
+            callback()
           }, 'image/jpeg', 0.7)
 
         })
@@ -653,12 +663,31 @@
 
         checklistTimestampElement.innerText = (new Date().toISOString())
 
+        const listItems = document.querySelectorAll('#checklist-container li')
+
+        for (const listItem of listItems) {
+          const checkbox = listItem.querySelector('input')
+          const isChecked = checkbox.checked
+
+          if (isChecked) {
+            listItem.querySelector('tick').classList.remove('hidden')
+            listItem.querySelector('no-tick').classList.add('hidden')
+          } else {
+            listItem.querySelector('tick').classList.add('hidden')
+            listItem.querySelector('no-tick').classList.remove('hidden')
+        }
+
         checklistContainer.classList.add('export-mode')
 
         clearTimeout(window.exportTimeout)
 
         window.exportTimeout = setTimeout(() => {
-          doExport(type)
+          doExport(type, () => {
+            for (const listItem of listItems) {
+              listItem.querySelector('tick').classList.add('hidden')
+              listItem.querySelector('no-tick').classList.add('hidden')
+            }
+          })
         }, 500)
       }
     </script>
