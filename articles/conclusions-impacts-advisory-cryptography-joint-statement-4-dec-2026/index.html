@@ -93,6 +93,23 @@
         max-width: 800px;
         margin: 0 auto;
       }
+
+      @media print {
+        body {
+          line-height: 1.5;
+          font-size: 14px;
+        }
+
+        ul.checklist input {
+          width: 1em;
+          height: 1em;
+        }
+
+        ul.checklist li span {
+          top: 0;
+        }
+        
+      }
     </style>
   </head>
 
