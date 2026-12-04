@@ -189,6 +189,11 @@
         display: none;
       }
 
+      .section-marker {
+        position: relative;
+        top: -2rem;
+      }
+
       @media print {
         html, body {
           font-size: 14px;
@@ -292,7 +297,7 @@
         </ul>
       </div>
 
-      <div id="s-a1"></div>
+      <div class="section-marker" id="s-a1"></div>
       <h2>A1. High-level Summary</h2>
 
       <p>
@@ -306,7 +311,7 @@
       </p>
 
       <div class="page-break"></div>
-      <div id="s-a2"></div>
+      <div class="section-marker" id="s-a2"></div>
       <h2>A2. Advice for Organisations and Developers</h2>
 
       <p>
@@ -322,7 +327,7 @@
         Symmetric cryptography, including AES, is mostly unaffected by this statement and is still highly secure, particularly with larger key sizes. However, public-key cryptography like RSA and ECC is often used to negotiate long-term shared keys and session keys for AES. 
       </p>
 
-      <div id="s-a2.1"></div>
+      <div class="section-marker" id="s-a2.1"></div>
       <h3>A2.1. Impacted Internet Protocols & Security Features</h3>
 
       <p>
@@ -348,7 +353,7 @@
       </ul>
 
       <div class="page-break"></div>
-      <div id="s-a2.2"></div>
+      <div class="section-marker" id="s-a2.2"></div>
       <h3>A2.2. Checklist for CISOs, developers and IT teams</h3>
 
       <p>
@@ -400,7 +405,7 @@
       </p>
 
       <div class="page-break"></div>
-      <div id="s-a2.3"></div>
+      <div class="section-marker" id="s-a2.3"></div>
       <h3>A2.3. Upgrade to quantum-safe encryption and signing</h3>
 
       <p>
@@ -424,7 +429,7 @@
         Sidenote: the recent Anthropic-led research into lattice-based PQC attacks <a href="#ref-10">[10]</a><a href="#ref-11">[11]</a> found they needed enormous out-of-reach computing power, on the order of 2¹⁰⁰⁰ quantum operations, much higher than the target of 2¹²⁸ quantum operations, and so, these theoretical lattice PQC attacks are currently vastly infeasible to exploit.
       </div>
 
-      <div id="s-a2.4"></div>
+      <div class="section-marker" id="s-a2.4"></div>
       <h3>A2.4. Prefer managed cloud services and serverless platforms</h3>
 
       <p>
@@ -447,7 +452,7 @@
       </p>
       
       <div class="page-break"></div>
-      <div id="s-a3"></div>
+      <div class="section-marker" id="s-a3"></div>
       <h2>A3. Advice for Consumers and Public</h2>
 
       <p>
@@ -479,7 +484,7 @@
       </p>
 
       <div class="page-break"></div>
-      <div id="s-ref"></div>
+      <div class="section-marker" id="s-ref"></div>
       <h2>References</h2>
 
       <div class="references">
