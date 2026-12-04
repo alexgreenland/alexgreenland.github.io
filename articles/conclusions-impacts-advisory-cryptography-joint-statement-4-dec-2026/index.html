@@ -63,6 +63,10 @@
         margin: 0;
         font-size: 1rem;
       }
+
+      ul, ol {
+        margin: 0;
+      }
   
       li {
         padding-bottom: 1em;
@@ -115,6 +119,15 @@
 
       .toc ul {
         list-style-type: none;
+      }
+
+      .toc > ul {
+        margin: 0;
+        padding: 0;
+      }
+
+      .toc > ul > li > ul {
+        padding-inline-start: 2em;
       }
 
       .page-break {
