@@ -217,7 +217,7 @@
         background-color: #eee;
       }
       
-
+      .printmode,
       @media print {
         html, body {
           font-size: 14px;
@@ -586,9 +586,14 @@
     <script>
       const exportChecklistImage = () => {
         const checklistElement = document.querySelector('#checklist')
+
         html2canvas(checklistElement).then((canvas) => {
-          const base64image = canvas.toDataURL('image/png');
-          window.location.href = base64image;
+          canvas.toBlob((blob) => {
+            const url = URL.createObjectURL(blob);
+          
+             window.open(url)
+          }, 'image/jpeg', 0.7)
+
         })
       }
     </script>
