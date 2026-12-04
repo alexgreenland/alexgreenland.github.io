@@ -58,6 +58,10 @@
         line-height: 1.5;
         font-size: 1.2rem;
       }
+
+      sup {
+        font-size: 0.6em;
+      }
   
       pre {
         background: #eee;
@@ -451,6 +455,8 @@
         <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
       </div>
 
       <div id="checklist-container">
@@ -646,7 +652,9 @@
 
     </div>
     <script>
-      const doExport = (type, callback) => {
+      const doExport = (data, callback) => {
+        const { type, timestamp } = data
+        
         const checklistContainer = document.querySelector('#checklist-container')
         
         html2canvas(checklistContainer).then((canvas) => {
@@ -657,12 +665,17 @@
             const url = URL.createObjectURL(blob)
 
             if (type === 'download') {
-              window.open(url)
+              const anchor = document.createElement('a')
+              anchor.download = `post-quantum-checklist-export-${timestamp}.png`
+              anchor.href = url
+              anchor.click()
             } else if (type === 'write-to-clipboard') {
               const item = new ClipboardItem({ 'image/png': blob });
               navigator.clipboard.write([item])
+            } else if (type === 'open') {
+              window.open(url, '_blank')
             } else {
-              window.open(url)
+              window.open(url, '_blank')
             }
 
             callback()
@@ -675,7 +688,9 @@
         const checklistContainer = document.querySelector('#checklist-container')
         const checklistTimestampElement = document.querySelector('#checklist-export-timestamp')
 
-        checklistTimestampElement.innerText = (new Date().toISOString())
+        const timestamp = (new Date().toISOString())
+
+        checklistTimestampElement.innerText = timestamp
 
         const listItems = document.querySelectorAll('#checklist-container li')
 
@@ -697,7 +712,7 @@
         clearTimeout(window.exportTimeout)
 
         window.exportTimeout = setTimeout(() => {
-          doExport(type, () => {
+          doExport({type, timestamp}, () => {
             for (const listItem of listItems) {
               listItem.querySelector('.tick').classList.add('hidden')
               listItem.querySelector('.no-tick').classList.add('hidden')
