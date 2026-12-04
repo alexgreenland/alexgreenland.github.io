@@ -432,7 +432,7 @@
         CISOs and teams should inspect and catalogue their infrastructure. Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
       </div>
 
-      <div>
+      <div class="noprint">
         <button class="linkbutton noprint" onclick="window.print()">Print / Export as PDF</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
@@ -670,11 +670,11 @@
           const isChecked = checkbox.checked
 
           if (isChecked) {
-            listItem.querySelector('tick').classList.remove('hidden')
-            listItem.querySelector('no-tick').classList.add('hidden')
+            listItem.querySelector('.tick').classList.remove('hidden')
+            listItem.querySelector('.no-tick').classList.add('hidden')
           } else {
-            listItem.querySelector('tick').classList.add('hidden')
-            listItem.querySelector('no-tick').classList.remove('hidden')
+            listItem.querySelector('.tick').classList.add('hidden')
+            listItem.querySelector('.no-tick').classList.remove('hidden')
           }
         }
 
@@ -685,8 +685,8 @@
         window.exportTimeout = setTimeout(() => {
           doExport(type, () => {
             for (const listItem of listItems) {
-              listItem.querySelector('tick').classList.add('hidden')
-              listItem.querySelector('no-tick').classList.add('hidden')
+              listItem.querySelector('.tick').classList.add('hidden')
+              listItem.querySelector('.no-tick').classList.add('hidden')
             }
           })
         }, 500)
