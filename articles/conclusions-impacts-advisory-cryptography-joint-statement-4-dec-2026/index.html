@@ -273,6 +273,10 @@
         }
       }
 
+      .checklist-export-header {
+        margin-bottom: 1em;
+      }
+
       .export-mode {
         font-size: 14px;
         line-height: 1.5;
@@ -450,6 +454,7 @@
             <strong>A2.2. Checklist for CISOs, developers and IT teams</strong>
           </div>
           <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
+          <br />
         </div>
         <ul id="checklist" class="checklist">
           <li><label><input type="checkbox" class="no-export" /><span><span class="tick hidden">✅</span><span class="no-tick hidden">⬜</span>Are you self-terminating TLS connections?</span></label></li>
@@ -645,14 +650,14 @@
             if (type === 'download') {
               window.open(url)
             } else if (type === 'write-to-clipboard') {
-              const item = new ClipboardItem({ 'image/jpeg': blob });
+              const item = new ClipboardItem({ 'image/png': blob });
               navigator.clipboard.write([item])
             } else {
               window.open(url)
             }
 
             callback()
-          }, 'image/jpeg', 0.7)
+          }, 'image/png', 0.7)
 
         })
       }
@@ -689,7 +694,7 @@
               listItem.querySelector('.no-tick').classList.add('hidden')
             }
           })
-        }, 500)
+        }, 1000)
       }
     </script>
   </body>
