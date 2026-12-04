@@ -94,6 +94,10 @@
         margin: 0 auto;
       }
 
+      .page-break {
+        break-after: page;
+      }
+
       @media print {
         body {
           line-height: 1.5;
@@ -148,7 +152,8 @@
       <p>
         Government cybersecurity agencies are urging providers of critical national infrastructure and organisations more widely to upgrade their encryption algorithms and protocols to post-quantum cryptography (PQC), to maintain confidentiality and integrity in the years ahead.
       </p>
-      
+
+      <div class="page-break"></div>
       <h2>A2. Advice for Organisations and Developers</h2>
 
       <p>
@@ -188,7 +193,7 @@
         <li>TLS — used in HTTPS, HTTP/3, HTTP/2, IMAP, SMTP etc. Often ECC or RSA based key exchange, such as ECDHE or DHE for forward secrecy. Both the server and client can indicate their accepted cipher suites during TLS negotiation. X25519MLKEM768, a post-quantum TLS key exchange algorithm, is rising in usage, particularly for sites hosted by Cloudflare. AWS customers are transparently provided with PQC connections (or can opt in) for services including API Gateway, ELB, ACM, CloudFront etc.</li>
       </ul>
 
-      
+      <div class="page-break"></div>
       <h3>A2.2. Checklist for CISOs, developers and IT teams</h3>
 
       <p>
@@ -230,7 +235,8 @@
       <p>
         If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
       </p>
-      
+
+      <div class="page-break"></div>
       <h3>A2.3. Upgrade to quantum-safe encryption and signing</h3>
 
       <p>
@@ -275,7 +281,7 @@
       Managed serverless platforms are generally safer for supply chain security, too.
       </p>
       
-      
+      <div class="page-break"></div>
       <h2>A3. Advice for Consumers and Public</h2>
 
       <p>
