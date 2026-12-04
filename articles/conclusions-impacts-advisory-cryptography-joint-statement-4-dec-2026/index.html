@@ -587,7 +587,7 @@
       const exportChecklistImage = () => {
         const checklistElement = document.querySelector('#checklist')
         html2canvas(checklistElement).then((canvas) => {
-          const base64image = canvas.toDataURL('image/jpeg');
+          const base64image = canvas.toDataURL('image/png');
           window.location.href = base64image;
         })
       }
