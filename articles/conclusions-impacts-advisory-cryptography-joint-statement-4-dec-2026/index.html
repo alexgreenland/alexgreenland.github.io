@@ -15,6 +15,11 @@
         padding: 1rem;
       }
 
+      h1 {
+        margin-top: 0.5rem;
+        line-height: 1.2;
+      }
+
       p {
         margin-bottom: 2em;
       }
@@ -106,6 +111,11 @@
         break-after: page;
       }
 
+      .navlink .icon {
+        position: relative;
+        top: -0.5em;
+      }
+
       @media print {
         body {
           line-height: 1.5;
@@ -140,7 +150,6 @@
         .noprint {
           display: none;
         }
-        
       }
     </style>
   </head>
@@ -150,7 +159,7 @@
     <div class="content">
 
       <div>
-        <a href="https://alexgreenland.com/">&xlarr; Alex Greenland</a>
+        <a class="navlink" href="https://alexgreenland.com/"><span class="icon">&xlarr;</span>Alex Greenland</a>
       </div>
       <h1>Conclusions, Impacts and Advisories for Cryptography Joint Statement of 2<sup>nd</sup> December</h1>
       
