@@ -417,7 +417,10 @@
 
       <div>
         <button class="linkbutton noprint" onclick="window.print()">Print / Export as PDF</button>
-        <button class="linkbutton noprint" onclick="exportChecklistImage()">Export as Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
       </div>
 
       <div id="checklist-container">
@@ -602,14 +605,21 @@
 
     </div>
     <script>
-      const exportChecklistImage = () => {
+      const exportChecklistImage = (type) => {
         const checklistElement = document.querySelector('#checklist')
 
         html2canvas(checklistElement).then((canvas) => {
           canvas.toBlob((blob) => {
-            const url = URL.createObjectURL(blob);
-          
-             window.open(url)
+            const url = URL.createObjectURL(blob)
+
+            if (type === 'download') {
+              window.open(url)
+            } else if (type === 'write-to-clipboard') {
+              const item = new ClipboardItem({ 'image/jpeg': blob });
+              navigator.clipboard.write([item])
+            } else {
+              window.open(url)
+            }
           }, 'image/jpeg', 0.7)
 
         })
