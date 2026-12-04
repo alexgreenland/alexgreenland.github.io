@@ -274,8 +274,8 @@
 
         gtag('config', 'G-NKL3CJ604N');
     </script>
+    <script src="./vendor/html2canvas.min.js" />
   </head>
-
   <body>
   
     <div class="content">
@@ -399,10 +399,11 @@
       </div>
 
       <div>
-        <button class="linkbutton noprint" onclick="window.print()">Print Answers / Export as PDF</button>
+        <button class="linkbutton noprint" onclick="window.print()">Print / Export as PDF</button>
+        <button class="linkbutton noprint" onclick="exportChecklistImage()">Export as Screenshot</button>
       </div>
 
-      <ul class="checklist">
+      <ul id="checklist" class="checklist">
         <li><label><input type="checkbox" /><span>Are you self-terminating TLS connections?</span></label></li>
         <li><label><input type="checkbox" /><span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
         <li><label><input type="checkbox" /><span>Do you roll your own crypto?</span></label></li>
@@ -433,22 +434,6 @@
         <li><label><input type="checkbox" /><span>Do you use SSH to access machines and production systems?</span></label></li>
 
       </ul>
-
-      <div>
-        <canvas id="canvas" content="drawable">
-        <ul id="checklist" drawable class="checklist">
-        <li><label><input type="checkbox" /><span>Are you self-terminating TLS connections?</span></label></li>
-        <li><label><input type="checkbox" /><span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
-        <li><label><input type="checkbox" /><span>Do you roll your own crypto?</span></label></li>
-        <li><label><input type="checkbox" /><span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
-        <li><label><input type="checkbox" /><span>Are you encrypting passwords, rather than hashing them?</span></label></li>
-        <li><label><input type="checkbox" /><span>Are you doing key derivation?</span></label></li>
-        <li><label><input type="checkbox" /><span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
-        <li><label><input type="checkbox" /><span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
-        <li><label><input type="checkbox" /><span>Are you storing OAuth tokens or API keys?</span></label></li>
-        </ul>
-        </canvas>
-      </div>
 
       <div>
         <button class="linkbutton noprint" onclick="window.print()">Print Answers / Export as PDF</button>
@@ -598,6 +583,14 @@
       </div>
 
     </div>
-    
+    <script>
+      const exportChecklistImage = () => {
+        const checklistElement = document.querySelector('#checklist')
+        html2canvas(checklistElement).then((canvas) => {
+          const base64image = canvas.toDataURL('image/jpeg');
+          window.location.href = base64image;
+        })
+      }
+    </script>
   </body>
 </html>
