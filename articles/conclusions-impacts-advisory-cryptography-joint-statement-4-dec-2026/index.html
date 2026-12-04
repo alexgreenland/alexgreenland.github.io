@@ -11,9 +11,13 @@
       
       body {
         font-family: system-ui, sans-serif;
-        line-height: 1.5;
-        font-size: 16px;
-        padding: 2rem;
+        line-height: 1.8;
+        font-size: 18px;
+        padding: 1rem;
+      }
+
+      p {
+        margin-bottom: 2em;
       }
   
       .lead {
@@ -46,7 +50,8 @@
       }
 
       ul.checklist li {
-        list-style-type: '○';
+        list-style-type: none;
+        /* list-style-type: '○'; */
         padding-inline-start: 1ch;
       }
 
@@ -57,6 +62,13 @@
       ul.checklist li > span {
         position: relative;
         top: -0.15em;
+      }
+
+      ul.checklist input {
+        width: 2.5em;
+        height: 2.5em;
+        position: relative;
+        top: 0.5em;
       }
   
       img {
@@ -151,34 +163,34 @@
       </p>
 
       <ul class="checklist">
-        <li><span>Are you self-terminating TLS connections?</span></li>
-        <li><span>Do you select specific cipher suites or cryptographic algorithms?</span></li>
-        <li><span>Do you roll your own crypto?</span></li>
-        <li><span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></li>
-        <li><span>Are you encrypting passwords, rather than hashing them?</span></li>
-        <li><span>Are you doing key derivation?</span></li>
-        <li><span>Do you accept passkey login and are you handling passkey public keys?</span></li>
-        <li><span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></li>
-        <li><span>Are you storing OAuth tokens or API keys?</span></li>
-        <li><span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></li>
-        <li><span>Are you running an SSO or SAML provider?</span></li>
-        <li><span>Are you an OAuth or OIDC client?</span></li>
-        <li><span>Are you running CI/CD builds and deployments?</span></li>
-        <li><span>Are you relying on GitHub/NPM Trusted Publishing?</span></li>
-        <li><span>Are you running an API?</span></li>
-        <li><span>Are you creating JWTs, auth tokens or session cookies?</span></li>
-        <li><span>Are you signing data in responses?</span></li>
-        <li><span>Are you doing code signing?</span></li>
-        <li><span>Are you using Kubernetes or Docker?</span></li>
-        <li><span>Are you running or hosting sandboxes?</span></li>
-        <li><span>Are you encrypting secrets?</span></li>
-        <li><span>Are you doing on-prem deployments?</span></li>
-        <li><span>Are you running a user messaging platform?</span></li>
-        <li><span>Are you running a password manager, particularly with team access and shared vaults?</span></li>
-        <li><span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></li>
-        <li><span>Are you handling user content (UGC)?</span></li>
-        <li><span>Are you encrypting or storing customer data?</span></li>
-        <li><span>Do you use SSH to access machines and production systems?</span></li>
+        <li><input type="checkbox" /><span>Are you self-terminating TLS connections?</span></li>
+        <li><input type="checkbox" /><span>Do you select specific cipher suites or cryptographic algorithms?</span></li>
+        <li><input type="checkbox" /><span>Do you roll your own crypto?</span></li>
+        <li><input type="checkbox" /><span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></li>
+        <li><input type="checkbox" /><span>Are you encrypting passwords, rather than hashing them?</span></li>
+        <li><input type="checkbox" /><span>Are you doing key derivation?</span></li>
+        <li><input type="checkbox" /><span>Do you accept passkey login and are you handling passkey public keys?</span></li>
+        <li><input type="checkbox" /><span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></li>
+        <li><input type="checkbox" /><span>Are you storing OAuth tokens or API keys?</span></li>
+        <li><input type="checkbox" /><span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></li>
+        <li><input type="checkbox" /><span>Are you running an SSO or SAML provider?</span></li>
+        <li><input type="checkbox" /><span>Are you an OAuth or OIDC client?</span></li>
+        <li><input type="checkbox" /><span>Are you running CI/CD builds and deployments?</span></li>
+        <li><input type="checkbox" /><span>Are you relying on GitHub/NPM Trusted Publishing?</span></li>
+        <li><input type="checkbox" /><span>Are you running an API?</span></li>
+        <li><input type="checkbox" /><span>Are you creating JWTs, auth tokens or session cookies?</span></li>
+        <li><input type="checkbox" /><span>Are you signing data in responses?</span></li>
+        <li><input type="checkbox" /><span>Are you doing code signing?</span></li>
+        <li><input type="checkbox" /><span>Are you using Kubernetes or Docker?</span></li>
+        <li><input type="checkbox" /><span>Are you running or hosting sandboxes?</span></li>
+        <li><input type="checkbox" /><span>Are you encrypting secrets?</span></li>
+        <li><input type="checkbox" /><span>Are you doing on-prem deployments?</span></li>
+        <li><input type="checkbox" /><span>Are you running a user messaging platform?</span></li>
+        <li><input type="checkbox" /><span>Are you running a password manager, particularly with team access and shared vaults?</span></li>
+        <li><input type="checkbox" /><span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></li>
+        <li><input type="checkbox" /><span>Are you handling user content (UGC)?</span></li>
+        <li><input type="checkbox" /><span>Are you encrypting or storing customer data?</span></li>
+        <li><input type="checkbox" /><span>Do you use SSH to access machines and production systems?</span></li>
 
       </ul>
 
