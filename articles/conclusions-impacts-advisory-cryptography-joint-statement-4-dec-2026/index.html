@@ -22,7 +22,22 @@
 
       a:hover,
       a:focus {
-        color: #0000c3;
+        /* color: #0000c3; */
+        color: #0000e9;
+      }
+
+      button.linkbutton {
+        background: transparent;
+        border: none;
+        color: #0101a5;
+        cursor: pointer;
+        margin: 0;
+        padding: 0;
+      }
+
+      button.linkbutton:hover,
+      button.linkbutton:focus {
+        color: #0000e9;
       }
 
       h1 {
@@ -197,7 +212,7 @@
         &middot;
         By <a href="https://alexgreenland.com/"><strong>Alex Greenland</strong></a> (CEO & co-founder, <a href="https://epihq.com">Epi Security</a>)
         <div>
-          <button class="noprint" onclick="window.print()">Print / Save as PDF</button>
+          <button class="linkbutton noprint" onclick="window.print()">Print / Save as PDF</button>
         </div>
       </div>
 
