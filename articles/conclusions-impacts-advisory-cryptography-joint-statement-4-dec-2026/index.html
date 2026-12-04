@@ -51,15 +51,13 @@
       }
 
       ul.checklist li::marker {
-        font-size: 2rem;
+        font-size: 1.5em;
       }
 
-      /* ul.checklist li:before {
-        content: "○";
-        font-size: 2rem;
-        vertical-align: middle;
-        line-height: 1rem;
-      } */
+      ul.checklist li > span {
+        position: relative;
+        top: -0.15em;
+      }
   
       img {
         width: 100%;
@@ -153,34 +151,34 @@
       </p>
 
       <ul class="checklist">
-        <li>Are you self-terminating TLS connections?</li>
-        <li>Do you select specific cipher suites or cryptographic algorithms?</li>
-        <li>Do you roll your own crypto?</li>
-        <li>Do you use public-key cryptography for encryption, signatures or key negotiation?</li>
-        <li>Are you encrypting passwords, rather than hashing them?</li>
-        <li>Are you doing key derivation?</li>
-        <li>Do you accept passkey login and are you handling passkey public keys?</li>
-        <li>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys? </li>
-        <li>Are you storing OAuth tokens or API keys?</li>
-        <li>Are you running an OAuth or OpenID Connect (OIDC) authorisation server? </li>
-        <li>Are you running an SSO or SAML provider?</li>
-        <li>Are you an OAuth or OIDC client?</li>
-        <li>Are you running CI/CD builds and deployments?</li>
-        <li>Are you relying on GitHub/NPM Trusted Publishing?</li>
-        <li>Are you running an API?</li>
-        <li>Are you creating JWTs, auth tokens or session cookies?</li>
-        <li>Are you signing data in responses?</li>
-        <li>Are you doing code signing?</li>
-        <li>Are you using Kubernetes or Docker? </li>
-        <li>Are you running or hosting sandboxes? </li>
-        <li>Are you encrypting secrets?</li>
-        <li>Are you doing on-prem deployments? </li>
-        <li>Are you running a user messaging platform? </li>
-        <li>Are you running a password manager, particularly with team access and shared vaults? </li>
-        <li>Are you running a code provenance, code signing, trusted publishing or supply chain platform? </li>
-        <li>Are you handling user content (UGC)? </li>
-        <li>Are you encrypting or storing customer data? </li>
-        <li>Do you use SSH to access machines and production systems?</li>
+        <li><span>Are you self-terminating TLS connections?</span></li>
+        <li><span>Do you select specific cipher suites or cryptographic algorithms?</span></li>
+        <li><span>Do you roll your own crypto?</span></li>
+        <li><span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></li>
+        <li><span>Are you encrypting passwords, rather than hashing them?</span></li>
+        <li><span>Are you doing key derivation?</span></li>
+        <li><span>Do you accept passkey login and are you handling passkey public keys?</span></li>
+        <li><span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></li>
+        <li><span>Are you storing OAuth tokens or API keys?</span></li>
+        <li><span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></li>
+        <li><span>Are you running an SSO or SAML provider?</span></li>
+        <li><span>Are you an OAuth or OIDC client?</span></li>
+        <li><span>Are you running CI/CD builds and deployments?</span></li>
+        <li><span>Are you relying on GitHub/NPM Trusted Publishing?</span></li>
+        <li><span>Are you running an API?</span></li>
+        <li><span>Are you creating JWTs, auth tokens or session cookies?</span></li>
+        <li><span>Are you signing data in responses?</span></li>
+        <li><span>Are you doing code signing?</span></li>
+        <li><span>Are you using Kubernetes or Docker?</span></li>
+        <li><span>Are you running or hosting sandboxes?</span></li>
+        <li><span>Are you encrypting secrets?</span></li>
+        <li><span>Are you doing on-prem deployments?</span></li>
+        <li><span>Are you running a user messaging platform?</span></li>
+        <li><span>Are you running a password manager, particularly with team access and shared vaults?</span></li>
+        <li><span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></li>
+        <li><span>Are you handling user content (UGC)?</span></li>
+        <li><span>Are you encrypting or storing customer data?</span></li>
+        <li><span>Do you use SSH to access machines and production systems?</span></li>
 
       </ul>
 
