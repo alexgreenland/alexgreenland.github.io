@@ -44,6 +44,13 @@
       li {
         padding-bottom: 1rem;
       }
+
+      ul.checklist li:before {
+        content: "○";
+        font-size: 2rem;
+        vertical-align: middle;
+        line-height: 1rem;
+      }
   
       img {
         width: 100%;
@@ -105,7 +112,7 @@
         Symmetric cryptography, including AES, is mostly unaffected by this statement and is still highly secure, particularly with larger key sizes. However, public-key cryptography like RSA and ECC is often used to negotiate long-term shared keys and session keys for AES. 
       </p>
       
-      <h2>A2.1. Impacted Internet Protocols & Security Features</h2>
+      <h3>A2.1. Impacted Internet Protocols & Security Features</h3>
 
       <p>
       Here are some of the most significant internet protocols and security features which are not secure long-term until they are widely upgraded to post-quantum cryptography (PQC):
@@ -130,44 +137,49 @@
       </ul>
 
       
-      <h2>A2.2. Checklist for CISOs, developers and IT teams</h2>
+      <h3>A2.2. Checklist for CISOs, developers and IT teams</h3>
 
       <p>
         CISOs and teams should inspect and catalogue their infrastructure. Here's a starter checklist: 
       </p>
+
+      <ul>
+        <li>Are you self-terminating TLS connections?</li>
+        <li>Do you select specific cipher suites or cryptographic algorithms?</li>
+        <li>Do you roll your own crypto?</li>
+        <li>Do you use public-key cryptography for encryption, signatures or key negotiation?</li>
+        <li>Are you encrypting passwords, rather than hashing them?</li>
+        <li>Are you doing key derivation?</li>
+        <li>Do you accept passkey login and are you handling passkey public keys?</li>
+        <li>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys? </li>
+        <li>Are you storing OAuth tokens or API keys?</li>
+        <li>Are you running an OAuth or OpenID Connect (OIDC) authorisation server? </li>
+        <li>Are you running an SSO or SAML provider?</li>
+        <li>Are you an OAuth or OIDC client?</li>
+        <li>Are you running CI/CD builds and deployments?</li>
+        <li>Are you relying on GitHub/NPM Trusted Publishing?</li>
+        <li>Are you running an API?</li>
+        <li>Are you creating JWTs, auth tokens or session cookies?</li>
+        <li>Are you signing data in responses?</li>
+        <li>Are you doing code signing?</li>
+        <li>Are you using Kubernetes or Docker? </li>
+        <li>Are you running or hosting sandboxes? </li>
+        <li>Are you encrypting secrets?</li>
+        <li>Are you doing on-prem deployments? </li>
+        <li>Are you running a user messaging platform? </li>
+        <li>Are you running a password manager, particularly with team access and shared vaults? </li>
+        <li>Are you running a code provenance, code signing, trusted publishing or supply chain platform? </li>
+        <li>Are you handling user content (UGC)? </li>
+        <li>Are you encrypting or storing customer data? </li>
+        <li>Do you use SSH to access machines and production systems?</li>
+
+      </ul>
+
+      <p>
+        If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
+      </p>
       
-      ○ Are you self-terminating TLS connections?
-      ○ Do you select specific cipher suites or cryptographic algorithms?
-      ○ Do you roll your own crypto?
-      ○ Do you use public-key cryptography for encryption, signatures or key negotiation?
-      ○ Are you encrypting passwords, rather than hashing them? 
-      ○ Are you doing key derivation?
-      ○ Do you accept passkey login and are you handling passkey public keys?
-      ○ Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys? 
-      ○ Are you storing OAuth tokens or API keys?
-      ○ Are you running an OAuth or OpenID Connect (OIDC) authorisation server? 
-      ○ Are you running an SSO or SAML provider?
-      ○ Are you an OAuth or OIDC client?
-      ○ Are you running CI/CD builds and deployments?
-      ○ Are you relying on GitHub/NPM Trusted Publishing?
-      ○ Are you running an API?
-      ○ Are you creating JWTs, auth tokens or session cookies?
-      ○ Are you signing data in responses?
-      ○ Are you doing code signing?
-      ○ Are you using Kubernetes or Docker? 
-      ○ Are you running or hosting sandboxes? 
-      ○ Are you encrypting secrets?
-      ○ Are you doing on-prem deployments? 
-      ○ Are you running a user messaging platform? 
-      ○ Are you running a password manager, particularly with team access and shared vaults? 
-      ○ Are you running a code provenance, code signing, trusted publishing or supply chain platform? 
-      ○ Are you handling user content (UGC)? 
-      ○ Are you encrypting or storing customer data? 
-      ○ Do you use SSH to access machines and production systems? 
-      
-      If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
-      
-      A2.3. Upgrade to quantum-safe encryption and signing
+      <h3>A2.3. Upgrade to quantum-safe encryption and signing</h3>
       
       To upgrade your encryption, signing and verification suites, use post-quantum cryptography algorithms standardised and approved by NIST. 
       
