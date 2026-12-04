@@ -180,85 +180,110 @@
       </p>
       
       <h3>A2.3. Upgrade to quantum-safe encryption and signing</h3>
-      
-      To upgrade your encryption, signing and verification suites, use post-quantum cryptography algorithms standardised and approved by NIST. 
-      
-      NIST-recommended PQC algorithms include:
-      - ML-KEM (Kyber) for lattice-based key encapsulation as part of general encryption
-      - ML-DSA (Dilithium) for lattice-based signatures
-      - SLH-DSA (SPHINCS+) for hash-based signatures
-      
+
+      <p>
+        To upgrade your encryption, signing and verification suites, use post-quantum cryptography algorithms standardised and approved by NIST. 
+      </p>
+
+      <p>
+        NIST-recommended PQC algorithms include:
+      </p>
+      <ul>
+        <li>ML-KEM (Kyber) for lattice-based key encapsulation as part of general encryption</li>
+        <li>ML-DSA (Dilithium) for lattice-based signatures</li>
+        <li>SLH-DSA (SPHINCS+) for hash-based signatures</li>
+      </ul>
+
+      <p>
       Sidenote: the recent Anthropic-led research into lattice-based PQC attacks found they needed enormous out-of-reach computing power, on the order of 2¹⁰⁰⁰ quantum operations, much higher than the target of 2¹²⁸ quantum operations, and so, these theoretical lattice PQC attacks are currently vastly infeasible to exploit.
-      
+      </p>
+
+      <p>
       Migrate to PQC encryption as a priority especially for data that is particularly sensitive or will be held for a long time, to guard against "harvest now, decrypt later" attacks.
+      </p>
       
-      A2.4. Prefer managed cloud services and serverless platforms
-      
+      <h3>A2.4. Prefer managed cloud services and serverless platforms</h3>
+
+      <p>
       I recommend using managed cloud services and serverless platforms where possible. With these approaches, servers exist, but you don't have to manage them. This includes: Microsoft 365, Google Workspace, AWS Lambda, AWS DynamoDB, S3, CloudFront, Google Cloud Run, Azure Functions, Cloudflare Workers, Vercel Functions, Slack, Microsoft Teams etc.
-      
+      </p>
+      <p>
       If you're not managing servers, the responsibility for patching lies predominately with the provider. With serverless cloud services, the cloud provider terminates TLS connections before requests arrive in your application, so they are responsible for HTTPS cipher suites and TLS security.
-      
+      </p>
+      <p>
       If you're using managed e-commerce, marketing and customer support platforms — such as Shopify, Zendesk, Intercom, Stripe Checkout, PayPal, Instagram, Facebook, X, Salesforce, Mailchimp, HubSpot, Klaviyo etc. — the platforms manage the infrastructure, core data protection, encryption at rest and encryption in transit.
-      
+      </p>
+      <p>
       If you're hosting your website or news site with WordPress, I recommend using a managed WordPress platform rather than your own server. 
-      
+      </p>
+      <p>
       I recommend using managed login, SSO and identity provider platforms — for your end users and employees. Auth0, Okta, Microsoft Entra (AD) and AWS Cognito are good because you are not managing your own login servers, you're not hashing credentials yourself, and you're not touching user passwords, so there's less to go wrong.
-      
+      </p>
+      <p>
       Managed serverless platforms are generally safer for supply chain security, too.
+      </p>
       
-      --
       
-      A3. Advice for Consumers and Public
-      
+      <h2>A3. Advice for Consumers and Public</h2>
+
+      <p>
       If you're a member of the public, there is nothing for you to do immediately. Don't panic or be alarmed. There is no imminent threat to your personal data and accounts.
-      
+      </p>
+      <p>
       If you are a user of internet services, no action is needed. You can choose providers as you wish, and you can petition them for features and improved security practices, but it is not your responsibility to secure the services hosted and provided to you.
-      
+      </p>
+      <p>
       Many end-to-end encrypted (e2ee) and zero-knowledge encrypted apps for secure messaging and password management, like WhatsApp, Signal and 1Password, do not rely on transport security (TLS) or HTTPS. They design and run well-defined core cryptosystems in the application layer — with session keys, customer keys and password-based key derivation.
-      
+      </p>
+      <p>
       WhatsApp and Signal build a cryptosystem with perfect forward secrecy, by creating ephemeral symmetric encryption keys per session (time window or message set). This defends against "harvest now, decrypt later" attacks, protecting past conversations, even if a long-term secret used for session key negotiation is compromised. If one session key is compromised, it can only be used to decrypt messages in that specific session.
-      
+      </p>
+      <p>
       Many device platforms delivering software updates do not rely on HTTPS either. They digitally sign and verify their software on the device with hardware-bound (TPM) keys. We should ensure they use quantum-safe digital signatures for continued integrity of operating systems.
-      
+      </p>
+      <p>
       Users should keep their devices and browsers up to date by regularly and promptly installing the latest software and security updates. 
-      
+      </p>
+      <p>
       Routine software updates can be released as often as once a week or once a month. Critical updates arrive ad hoc when a vendor sees active exploitation or a serious threat. Update your OS and browsers when prompted.
-      
+      </p>
+      <p>
       If you haven't checked in a while, go to your OS software update screen in device settings, and also check your browser update screen. Check that your OS and browser version are still supported with security updates, not end-of-life (EOL). Vendors do not generally support devices with updates if they are more than 7-10 years old.
-      
+      </p>
+      <p>
       On iOS, macOS and iPadOS, you should be on a version that starts with "27" and it should say you are up to date. For Windows, you should be on the latest version of Windows 11.
+      </p>
       
-      
-      References
-      
-      https://www.nist.gov/pqc
-      
-      https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
-      
-      https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms
-      
-      https://csrc.nist.gov/projects/post-quantum-cryptography
-      
-      https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
-      
-      https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
-      
-      https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
-      
-      https://www.cisa.gov/topics/risk-management/quantum
-      
-      https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
-      
-      https://cirg.org/statements/1/
-      
-      https://github.com/anthropics/formal-math/tree/main/lattices
+      <h2>References</h2>
 
+      <ul>
+        <li>https://www.nist.gov/pqc</li>
+        
+        <li>https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards</li>
+        
+        <li>https://www.nccoe.nist.gov/crypto-agility-considerations-migrating-post-quantum-cryptographic-algorithms</li>
+        
+        <li>https://csrc.nist.gov/projects/post-quantum-cryptography</li>
+        
+        <li>https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security</li>
+        
+        <li>https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/</li>
+        
+        <li>https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities</li>
+        
+        <li>https://www.cisa.gov/topics/risk-management/quantum</li>
+        
+        <li>https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography</li>
+        
+        <li>https://cirg.org/statements/1/</li>
+        
+        <li>https://github.com/anthropics/formal-math/tree/main/lattices</li>
 
+      </ul>
 
-
-
-      
-    
+    <p>
+      &copy; 2026 Alex Greenland
+    </p>
     </div>
     
   </body>
