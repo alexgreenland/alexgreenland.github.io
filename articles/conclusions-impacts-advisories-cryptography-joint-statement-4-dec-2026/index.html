@@ -735,8 +735,10 @@
         const checklistContainer = document.querySelector('#checklist-container')
         
         html2canvas(checklistContainer, {
-          windowWidth: '1400',
-          width: 600
+          windowWidth: 1200,
+          windowHeight: 800,
+          width: 600,
+          height: 1400
         }).then((canvas) => {
 
           checklistContainer.classList.remove('export-mode')
