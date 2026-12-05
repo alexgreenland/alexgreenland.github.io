@@ -290,6 +290,9 @@
         margin-bottom: 1em;
         
         .qr-code-container {
+          margin-top: 1em;
+          text-align: right;
+          
           img {
             width: 10rem;
             height: 10rem;
@@ -469,7 +472,7 @@
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
         &middot;
-        <button class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        <button id="checklist-copy-screenshot" class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
       </div>
@@ -701,7 +704,11 @@
             } else if (type === 'write-to-clipboard') {
               const item = new ClipboardItem({ 'image/png': blob });
               navigator.clipboard.write([item]).then(() => {
-                
+                document.querySelector('#checklist-copy-screenshot').innerText = 'Copied'
+
+                window.copyScreenshotAnimationTimeout = setTimeout(() => {
+                  document.querySelector('#checklist-copy-screenshot').innerText = 'Copy Screenshot'
+                }, 2000)
               })
             } else if (type === 'open') {
               window.open(url, '_blank')
@@ -710,7 +717,7 @@
             }
 
             callback()
-          }, 'image/png', 0.7)
+          }, 'image/png', 0.9)
 
         })
       }
@@ -742,6 +749,8 @@
 
         clearTimeout(window.exportTimeout)
 
+        clearTimeout(window.copyScreenshotAnimationTimeout)
+
         window.exportTimeout = setTimeout(() => {
           doExport({type, timestamp}, () => {
             for (const listItem of listItems) {
@@ -749,7 +758,7 @@
               listItem.querySelector('.no-tick').classList.add('hidden')
             }
           })
-        }, 1000)
+        }, 200)
       }
     </script>
   </body>
