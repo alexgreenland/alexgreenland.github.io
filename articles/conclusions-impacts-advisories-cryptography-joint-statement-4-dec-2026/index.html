@@ -700,7 +700,9 @@
               anchor.click()
             } else if (type === 'write-to-clipboard') {
               const item = new ClipboardItem({ 'image/png': blob });
-              navigator.clipboard.write([item])
+              navigator.clipboard.write([item]).then(() => {
+                
+              })
             } else if (type === 'open') {
               window.open(url, '_blank')
             } else {
