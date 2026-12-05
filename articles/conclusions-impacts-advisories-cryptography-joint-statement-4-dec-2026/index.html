@@ -491,6 +491,12 @@
         <button id="checklist-copy-screenshot" class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
       </div>
 
       <div id="checklist-container">
@@ -781,6 +787,57 @@
           })
         }, 200)
       }
+
+      const exportChecklistText = (type) => {
+        const checklistContainer = document.querySelector('#checklist-container')
+
+        const timestamp = (new Date().toISOString())
+
+        let textLines = [
+          timestamp
+        ]
+
+        const listItems = document.querySelectorAll('#checklist-container li')
+
+        for (const listItem of listItems) {
+          const checkbox = listItem.querySelector('input')
+          const isChecked = checkbox.checked
+          const labelText = listItem.querySelector('label').innerText
+
+          let line = `${isChecked ? '[x]' : '[ ]'} ${labelText}`
+          textLines.push(line)
+        }
+
+        const outputText = textLines.join('\n')
+
+        const blob = new Blob(outputText, {
+          type: 'text/plain'
+        })
+        
+        if (type === 'download') {
+          const url = URL.createObjectURL(blob)
+          const anchor = document.createElement('a')
+          anchor.download = `post-quantum-checklist-export-${timestamp}.txt`
+          anchor.href = url
+          anchor.click()
+        } else if (type === 'write-to-clipboard') {
+          const item = new ClipboardItem({ 'text/plain': blob });
+          navigator.clipboard.write([item]).then(() => {
+            document.querySelector('#checklist-copy-text').innerText = 'Copied'
+
+            window.copyScreenshotAnimationTimeout = setTimeout(() => {
+              document.querySelector('#checklist-copy-text').innerText = 'Copy Text'
+            }, 2000)
+          })
+        } else if (type === 'open') {
+          const url = URL.createObjectURL(blob)
+          window.open(url, '_blank')
+        } else {
+          const url = URL.createObjectURL(blob)
+          window.open(url, '_blank')
+        }
+      }
+      
     </script>
   </body>
 </html>
