@@ -132,7 +132,7 @@
       ul.checklist li {
         list-style-type: none;
         /* list-style-type: '○'; */
-        text-indent: 3.5em hanging;
+        /* text-indent: 3.5em hanging; */
       }
 
       ul.checklist li::marker {
@@ -140,19 +140,20 @@
       }
 
       ul.checklist li > label > span {
-        position: relative;
-        top: -0.6em;
+        /* position: relative; */
+        /* top: -0.6em; */
       }
 
       ul.checklist input {
         width: 2.5em;
         height: 2.5em;
-        margin-right: 2em;
+        /* margin-right: 2em; */
         cursor: pointer;
       }
 
       ul.checklist label {
-        display: block;
+        display: grid;
+        grid-template-columns: 3em 1fr;
         cursor: pointer;
       }
   
