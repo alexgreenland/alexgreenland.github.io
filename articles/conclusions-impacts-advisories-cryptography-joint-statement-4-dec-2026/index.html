@@ -185,7 +185,7 @@
       }
 
       .toc > ul > li > ul {
-        padding-inline-start: 1.5em;
+        padding-inline-start: 0.25em;
         font-weight: 500;
       }
 
@@ -299,6 +299,11 @@
         .printonly {
           display: unset;
         }
+
+        .references a {
+          a::after {
+            content: " (" attr(href) ")";
+          }
       }
 
       #checklist-export-header {
