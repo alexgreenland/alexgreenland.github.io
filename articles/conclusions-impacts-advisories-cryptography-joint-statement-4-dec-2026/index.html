@@ -496,24 +496,19 @@
       <div>
         CISOs and teams should inspect and catalogue their infrastructure. Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
       </div>
-      <div>
-        Checklist last updated 5 Dec 2026
-      </div>
 
       <div class="noprint">
-        <button class="linkbutton noprint" onclick="window.print()">Print / Export as PDF</button>
-        &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('print')">Print Screenshot / Export as PDF</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
         &middot;
-        <button id="checklist-copy-screenshot" class="linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        <button class="checklist-copy-screenshot linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
         <br />
         <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
         &middot;
-        <button id="checklist-copy-text" class="linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
       </div>
@@ -568,9 +563,24 @@
           <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you use SSH to access machines and production systems?</span></label></li>
         </ul>
       </div>
-
       <div>
-        <button class="linkbutton noprint" onclick="window.print()">Print Answers / Export as PDF</button>
+        Checklist last updated 5 Dec 2026
+      </div>
+
+      <div class="noprint">
+        <button class="linkbutton noprint" onclick="exportChecklistImage('print')">Print Screenshot / Export as PDF</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
+        &middot;
+        <button class="checklist-copy-screenshot linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
+        &middot;
+        <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
       </div>
 
       <p>
@@ -759,10 +769,10 @@
             } else if (type === 'write-to-clipboard') {
               const item = new ClipboardItem({ 'image/png': blob });
               navigator.clipboard.write([item]).then(() => {
-                document.querySelector('#checklist-copy-screenshot').innerText = 'Copied'
+                document.querySelectorAll('.checklist-copy-screenshot').forEach((item) => {item.innerText = 'Copied'})
 
                 window.copyScreenshotAnimationTimeout = setTimeout(() => {
-                  document.querySelector('#checklist-copy-screenshot').innerText = 'Copy Screenshot'
+                  document.querySelectorAll('.checklist-copy-screenshot').forEach((item) => {item.innerText = 'Copy Screenshot'})
                 }, 2000)
               })
             } else if (type === 'print') {
@@ -865,10 +875,10 @@
         } else if (type === 'write-to-clipboard') {
           const item = new ClipboardItem({ 'text/plain': blob });
           navigator.clipboard.write([item]).then(() => {
-            document.querySelector('#checklist-copy-text').innerText = 'Copied'
+            document.querySelectorAll('.checklist-copy-text').forEach((item) => {item.innerText = 'Copied'})
 
             window.copyScreenshotAnimationTimeout = setTimeout(() => {
-              document.querySelector('#checklist-copy-text').innerText = 'Copy Text'
+              document.querySelectorAll('.checklist-copy-text').forEach((item) => {item.innerText = 'Copy Text'})
             }, 2000)
           })
         } else if (type === 'open') {
