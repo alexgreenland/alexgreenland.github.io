@@ -356,6 +356,9 @@
       <div class="byline">
         Published 4 December 2026
         &middot;
+        Updated 5 December 2026
+        &middot;
+        <br />
         By <a href="https://alexgreenland.com/">Alex Greenland</a> (CEO & co-founder, <a href="https://epihq.com">Epi Security</a>)
         <div class="noprint">
           <button class="linkbutton noprint" onclick="window.print()">🖨️ Print / Save Optimised PDF</button>
@@ -694,9 +697,8 @@
           checklistContainer.classList.remove('export-mode')
           
           canvas.toBlob((blob) => {
-            const url = URL.createObjectURL(blob)
-
             if (type === 'download') {
+              const url = URL.createObjectURL(blob)
               const anchor = document.createElement('a')
               anchor.download = `post-quantum-checklist-export-${timestamp}.png`
               anchor.href = url
@@ -711,8 +713,10 @@
                 }, 2000)
               })
             } else if (type === 'open') {
+              const url = URL.createObjectURL(blob)
               window.open(url, '_blank')
             } else {
+              const url = URL.createObjectURL(blob)
               window.open(url, '_blank')
             }
 
