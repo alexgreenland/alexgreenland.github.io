@@ -649,6 +649,17 @@
 
       <div class="page-break"></div>
 
+      <div class="section-marker" id="s-qr"></div>
+
+      <div class="article-page-qr-code">
+        <p>
+          Scan this QR code to visit this page on another device.
+        </p>
+        <div class="qr-code-container">
+          <img src="page-qr-code.svg" />
+        </div>
+      </div>
+      
       <div class="about-author">
         <strong>About the Author</strong>
         <p>
@@ -666,17 +677,7 @@
         </p>
       </div>
 
-      <div class="section-marker" id="s-qr"></div>
-
-      <div class="article-page-qr-code">
-        <p>
-          Scan this QR code to visit this page on another device.
-        </p>
-        <div class="qr-code-container">
-          <img src="page-qr-code.svg" />
-        </div>
-      </div>
-
+      <div class="page-break"></div>
       
       <div class="section-marker" id="s-ref"></div>
       <h2>References</h2>
@@ -810,7 +811,7 @@
 
         const outputText = textLines.join('\n')
 
-        const blob = new Blob(outputText, {
+        const blob = new Blob([outputText], {
           type: 'text/plain'
         })
         
