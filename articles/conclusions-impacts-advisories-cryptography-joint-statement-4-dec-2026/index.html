@@ -231,8 +231,10 @@
 
       .article-page-qr-code {
         .qr-code-container img {
-          width: 10rem;
-          height: 10rem;
+          width: 30rem;
+          height: 30rem;
+          max-width: 100vw;
+          max-height: 100vh;
         }
       }
       
@@ -286,9 +288,7 @@
 
       #checklist-export-header {
         margin-bottom: 1em;
-      }
-
-      #checklist-export-header {
+        
         .qr-code-container {
           img {
             width: 5rem;
@@ -356,8 +356,10 @@
         Published 4 December 2026
         &middot;
         By <a href="https://alexgreenland.com/">Alex Greenland</a> (CEO & co-founder, <a href="https://epihq.com">Epi Security</a>)
-        <div>
+        <div class="noprint">
           <button class="linkbutton noprint" onclick="window.print()">🖨️ Print / Save Optimised PDF</button>
+          &middot;
+          <a href="#s-qr">Show QR Code</a>
         </div>
       </div>
 
@@ -636,6 +638,8 @@
           LinkedIn: <a href="https://www.linkedin.com/in/agreenland/">Alex Greenland</a>
         </p>
       </div>
+
+      <div class="section-marker" id="s-qr"></div>
 
       <div class="article-page-qr-code">
         <p>
