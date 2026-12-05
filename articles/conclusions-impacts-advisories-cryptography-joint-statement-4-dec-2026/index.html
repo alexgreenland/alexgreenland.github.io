@@ -370,7 +370,6 @@
         Published 4 December 2026
         &middot;
         Updated 5 December 2026
-        &middot;
         <br />
         By <a href="https://alexgreenland.com/">Alex Greenland</a> (CEO & co-founder, <a href="https://epihq.com">Epi Security</a>)
         <div class="noprint">
@@ -504,7 +503,7 @@
           <div id="checklist-export-header">
             <div class="checklist-export-info">
               <div>
-                <strong>Conclusions, Impacts &amp; Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026</strong>
+                <strong>Conclusions, Impacts &amp; Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026 <span class="article-updated-text"></span></strong>
               </div>
               <div>From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026</div>
               <br />
@@ -642,6 +641,7 @@
       <div class="visual-breakline"></div>
 
       <p>
+        <br />
         &copy; 2026 Alex Greenland
       </p>
 
@@ -711,6 +711,9 @@
 
     </div>
     <script>
+      const updatedDate = '5 December 2026'
+      const updatedDateShort = '5 Dec 2026'
+      
       const doExport = (data, callback) => {
         const { type, timestamp } = data
         
@@ -758,6 +761,8 @@
 
         checklistTimestampElement.innerText = timestamp
 
+        checklistContainer.querySelector('.article-updated-text').innerText = `(Updated: ${updatedDateShort})` 
+
         const listItems = document.querySelectorAll('#checklist-container li')
 
         for (const listItem of listItems) {
@@ -795,9 +800,9 @@
         const timestamp = (new Date().toISOString())
 
         let textLines = [
-          '# Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026',
+          `# Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026 (Updated: ${updatedDateShort})\n`,
           'From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026\n',
-          '## A2.2. Checklist for CISOs, developers and IT teams',
+          '## A2.2. Checklist for CISOs, developers and IT teams\n',
           `User-entered checklist text exported: ${timestamp}\n`
         ]
 
