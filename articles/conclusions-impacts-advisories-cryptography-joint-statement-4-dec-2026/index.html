@@ -522,6 +522,10 @@
         <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistJson('download')">Download as JSON</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistJson('open')">Open as JSON</button>
       </div>
 
       <div id="checklist-container">
@@ -592,6 +596,10 @@
         <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistJson('download')">Download as JSON</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistJson('open')">Open as JSON</button>
       </div>
 
       <p>
@@ -757,6 +765,7 @@
     <script>
       const updatedDate = '5 December 2026'
       const updatedDateShort = '5 Dec 2026'
+      const updatedDateTimestamp = '2026-12-05'
       
       const doImageExport = (data, callback) => {
         const { type, timestamp } = data
@@ -859,9 +868,9 @@
 
         let textLines = [
           `# Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026 (Updated: ${updatedDateShort})\n`,
-          'From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026\n',
+          'From: https://alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026\n',
           '## A2.2. Checklist for CISOs, developers and IT teams\n',
-          `User-entered checklist text exported: ${timestamp}\n`
+          `User-entered checklist exported: ${timestamp}\n`
         ]
 
         const listItems = document.querySelectorAll('#checklist-container li')
@@ -896,6 +905,65 @@
               document.querySelectorAll('.checklist-copy-text').forEach((item) => {item.innerText = 'Copy Text'})
             }, 2000)
           })
+        } else if (type === 'open') {
+          const url = URL.createObjectURL(blob)
+          window.open(url, '_blank')
+        } else {
+          const url = URL.createObjectURL(blob)
+          window.open(url, '_blank')
+        }
+      }
+
+      const exportChecklistJson = (type) => {
+        const checklistContainer = document.querySelector('#checklist-container')
+
+        const timestamp = (new Date().toISOString())
+
+        let response = {
+          source: {
+            article: {
+              title: 'Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026',
+              url: 'https://alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026',
+              updated: updatedDateTimestamp,
+            },
+            document: {
+              title: 'A2.2. Checklist for CISOs, developers and IT teams',
+              url: 'https://alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026/#s-a2.2',
+              updated: updatedDateTimestamp,
+            },
+            comment: `User-entered checklist exported: ${timestamp}`,
+            exported: timestamp,
+          },
+          content: {
+            checklist: [],
+          },
+        }
+
+        const listItems = document.querySelectorAll('#checklist-container li')
+
+        for (const listItem of listItems) {
+          const checkbox = listItem.querySelector('input')
+          const isChecked = checkbox.checked
+          const labelText = listItem.querySelector('label').innerText
+
+          response.content.checklist.push({
+            label: labelText,
+            ticked: isChecked,
+          })
+        }
+
+        const outputText = JSON.stringify(response, null, 4)
+
+        const blob = new Blob([outputText], {
+          type: 'application/json'
+        })
+        
+        if (type === 'download') {
+          const url = URL.createObjectURL(blob)
+          const anchor = document.createElement('a')
+          anchor.download = `post-quantum-checklist-export-${timestamp}.json`
+          anchor.href = url
+          anchor.click()
         } else if (type === 'open') {
           const url = URL.createObjectURL(blob)
           window.open(url, '_blank')
