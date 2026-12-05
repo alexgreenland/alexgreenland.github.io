@@ -430,6 +430,7 @@
               <a href="#s-a2.2">A2.2. Investigation Checklist for CISOs, developers and IT teams</a><br/>
               <a href="#s-a2.3">A2.3. Upgrade to quantum-safe encryption and signing</a><br/>
               <a href="#s-a2.4">A2.4. Prefer managed cloud services and serverless platforms</a><br/>
+              <a href="#s-a2.5">A2.5. Upgrade Checklist for CISOs, developers and IT teams</a><br/>
             </ul>
           </li>
 
@@ -651,6 +652,114 @@
       </p>
       <p>
       Managed serverless platforms are generally safer for supply chain security, too.
+      </p>
+
+      <div class="visual-breakline"></div>
+
+      <div class="page-break"></div>
+      <div class="section-marker" id="s-a2.5"></div>
+      <h3>A2.5. Upgrade Checklist for CISOs, developers and IT teams</h3>
+
+      <div>
+        CISOs and teams should upgrade their infrastructure with post-quantum cryptography (PQC). Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
+      </div>
+
+      <div class="noprint">
+        <button class="linkbutton noprint" onclick="exportChecklistImage('print')">Print Screenshot / Export as PDF</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
+        &middot;
+        <button class="checklist-copy-screenshot linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
+        &middot;
+        <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistJson('download')">Download as JSON</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistJson('open')">Open as JSON</button>
+      </div>
+
+      <div id="upgrade-checklist-container">
+        <div class="export-only">
+          <div id="upgrade-checklist-export-header">
+            <div class="checklist-export-info">
+              <div>
+                <strong>Conclusions, Impacts &amp; Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026 <span class="article-updated-text"></span></strong>
+              </div>
+              <div>From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026</div>
+              <br />
+              <div>
+                <strong>A2.2. Upgrade Checklist for CISOs, developers and IT teams</strong>
+              </div>
+              <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
+            </div>
+            <div class="qr-code-container">
+              <img src="page-qr-code.svg" />
+            </div>
+          </div>
+        </div>
+        <ul id="checklist" class="checklist">
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you self-terminating TLS connections?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you roll your own crypto?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you encrypting passwords, rather than hashing them?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you doing key derivation?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you storing OAuth tokens or API keys?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an SSO or SAML provider?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you an OAuth or OIDC client?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running CI/CD builds and deployments?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you relying on GitHub/NPM Trusted Publishing?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an API?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you creating JWTs, auth tokens or session cookies?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you signing data in responses?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you doing code signing?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you using Kubernetes or Docker?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running or hosting sandboxes?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you encrypting secrets?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you doing on-prem deployments?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running a user messaging platform?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running a password manager, particularly with team access and shared vaults?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running a code provenance, code signing, trusted publishing or supply chain platform?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you handling user content (UGC)?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you encrypting or storing customer data?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you use SSH to access machines and production systems?</span></label></li>
+        </ul>
+      </div>
+      <div>
+        Checklist last updated 5 Dec 2026
+      </div>
+
+      <div class="noprint">
+        <button class="linkbutton noprint" onclick="exportChecklistImage('print')">Print Screenshot / Export as PDF</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
+        &middot;
+        <button class="checklist-copy-screenshot linkbutton noprint" onclick="exportChecklistImage('write-to-clipboard')">Copy Screenshot</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('open')">Open Screenshot</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
+        &middot;
+        <button class="checklist-copy-text linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
+        <br />
+        <button class="linkbutton noprint" onclick="exportChecklistJson('download')">Download as JSON</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistJson('open')">Open as JSON</button>
+      </div>
+
+      <p>
+        If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
       </p>
 
       <div class="visual-breakline"></div>
