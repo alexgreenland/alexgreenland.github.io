@@ -139,11 +139,6 @@
         /* font-size: 1.5em; */
       }
 
-      ul.checklist li > label > span {
-        /* position: relative; */
-        /* top: -0.6em; */
-      }
-
       ul.checklist input {
         width: 2.5em;
         height: 2.5em;
@@ -877,7 +872,7 @@
           const isChecked = checkbox.checked
           const labelText = listItem.querySelector('label').innerText
 
-          let line = `${isChecked ? '[x]' : '[ ]'} ${labelText}`
+          let line = `${isChecked ? '[Y]' : '[ ]'} ${labelText}`
           textLines.push(line)
         }
 
