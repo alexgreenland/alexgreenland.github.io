@@ -749,6 +749,10 @@
             } else if (type === 'print') {
               const url = URL.createObjectURL(blob)
               document.querySelector('#render-export-iframe').srcdoc = `<!doctype html><html><body><img src="${url}" style="display:block;width:100%;height:100%;" onload="window.print()"></body></html>`
+
+              window.renderIframeTimeout = setTimeout(() => {
+                document.querySelector('#render-export-iframe').srcdoc = ''
+              }, 1000)
             } else if (type === 'open') {
               const url = URL.createObjectURL(blob)
               window.open(url, '_blank')
@@ -790,8 +794,8 @@
 
         checklistContainer.classList.add('export-mode')
 
+        clearTimeout(window.renderIframeTimeout)
         clearTimeout(window.exportTimeout)
-
         clearTimeout(window.copyScreenshotAnimationTimeout)
 
         window.exportTimeout = setTimeout(() => {
