@@ -494,7 +494,7 @@
         <br />
         <button class="linkbutton noprint" onclick="exportChecklistText('download')">Download as Text</button>
         &middot;
-        <button class="linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
+        <button id="checklist-copy-text" class="linkbutton noprint" onclick="exportChecklistText('write-to-clipboard')">Copy as Text</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistText('open')">Open as Text</button>
       </div>
@@ -793,17 +793,6 @@
         const checklistContainer = document.querySelector('#checklist-container')
 
         const timestamp = (new Date().toISOString())
-
-
-        <div>
-                <strong>Conclusions, Impacts &amp; Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026</strong>
-              </div>
-              <div>From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026</div>
-              <br />
-              <div>
-                <strong>A2.2. Checklist for CISOs, developers and IT teams</strong>
-              </div>
-              <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
 
         let textLines = [
           '# Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026',
