@@ -661,7 +661,7 @@
       <h3>A2.5. Upgrade Checklist for CISOs, developers and IT teams</h3>
 
       <div>
-        CISOs and teams should upgrade their infrastructure with post-quantum cryptography (PQC). Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
+        CISOs and teams should upgrade their infrastructure with post-quantum cryptography (PQC). Here's <span class="noprint">an interactive initial upgrade checklist:</span><span class="printonly">an initial upgrade checklist:</span>
       </div>
 
       <div class="noprint">
@@ -694,7 +694,7 @@
               <div>From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026</div>
               <br />
               <div>
-                <strong>A2.2. Upgrade Checklist for CISOs, developers and IT teams</strong>
+                <strong>A2.5. Upgrade Checklist for CISOs, developers and IT teams</strong>
               </div>
               <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
             </div>
@@ -703,20 +703,20 @@
             </div>
           </div>
         </div>
-        <ul id="checklist" class="checklist">
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you self-terminating TLS connections?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you select specific cipher suites or cryptographic algorithms?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you roll your own crypto?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you use public-key cryptography for encryption, signatures or key negotiation?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you encrypting passwords, rather than hashing them?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you doing key derivation?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you accept passkey login and are you handling passkey public keys?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Do you allow hardware security keys for MFA/2FA, and are you handling the public keys of FIDO/U2F security keys?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you storing OAuth tokens or API keys?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an OAuth or OpenID Connect (OIDC) authorisation server?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an SSO or SAML provider?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you an OAuth or OIDC client?</span></label></li>
-          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running CI/CD builds and deployments?</span></label></li>
+        <ul id="upgrade-checklist" class="checklist">
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Upgraded self-terminated TLS connections to PQC?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Cipher suites and cryptographic algorithms upgraded to PQC?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you roll your own crypto, have you upgraded algorithms to PQC?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Have you upgraded your public-key cryptography to PQC?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you are handling user passwords, are they hashed with secure cryptographic hashing algorithms, with sufficient key sizes?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you are doing key derivation, have you transitioned to PQC?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you accept passkeys and handle passkey public keys, have you migrated users to PQC passkeys, with a migration plan so non-PQC users aren't locked out during login?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you permit FIDO/U2F hardware security keys for MFA/2FA, have you prompted users to upgrade to PQC security keys, with phased rollout?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you are storing OAuth tokens or API keys, are they encrypted at rest with symmetric or quantum-safe cryptography?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you are running OAuth or OpenID Connect (OIDC) authorisation servers, have you checked their cryptography protocols?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you are running an SSO or SAML provider, have you checked their cryptography protocols?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>If you have OAuth or OIDC clients, have you checked the protocols are quantum-safe?</span></label></li>
+          <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>With CI/CD builds and deployments, have you checked authentication and encryption of keys and secrets?</span></label></li>
           <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you relying on GitHub/NPM Trusted Publishing?</span></label></li>
           <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you running an API?</span></label></li>
           <li><label><input type="checkbox" class="no-export" /><span><span class="tick-state-icon tick hidden">✅</span><span class="tick-state-icon no-tick hidden">⬜</span>Are you creating JWTs, auth tokens or session cookies?</span></label></li>
@@ -757,10 +757,6 @@
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistJson('open')">Open as JSON</button>
       </div>
-
-      <p>
-        If any of these are true, you need to investigate and upgrade your cryptosystems, prioritising critical production data, sensitive customer content and live environments.
-      </p>
 
       <div class="visual-breakline"></div>
       
