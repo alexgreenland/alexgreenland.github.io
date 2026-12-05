@@ -427,7 +427,7 @@
           <a href="#s-a2">A2. Advice for Organisations and Developers</a><br/>
             <ul>
               <a href="#s-a2.1">A2.1. Impacted Internet Protocols & Security Features</a><br/>
-              <a href="#s-a2.2">A2.2. Checklist for CISOs, developers and IT teams</a><br/>
+              <a href="#s-a2.2">A2.2. Investigation Checklist for CISOs, developers and IT teams</a><br/>
               <a href="#s-a2.3">A2.3. Upgrade to quantum-safe encryption and signing</a><br/>
               <a href="#s-a2.4">A2.4. Prefer managed cloud services and serverless platforms</a><br/>
             </ul>
@@ -502,7 +502,7 @@
 
       <div class="page-break"></div>
       <div class="section-marker" id="s-a2.2"></div>
-      <h3>A2.2. Checklist for CISOs, developers and IT teams</h3>
+      <h3>A2.2. Investigation Checklist for CISOs, developers and IT teams</h3>
 
       <div>
         CISOs and teams should inspect and catalogue their infrastructure. Here's <span class="noprint">an interactive starter checklist:</span><span class="printonly">a starter checklist:</span>
@@ -538,7 +538,7 @@
               <div>From: alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026</div>
               <br />
               <div>
-                <strong>A2.2. Checklist for CISOs, developers and IT teams</strong>
+                <strong>A2.2. Investigation Checklist for CISOs, developers and IT teams</strong>
               </div>
               <div>User-entered checklist screenshot captured <span id="checklist-export-timestamp"></span></div>
             </div>
@@ -869,7 +869,7 @@
         let textLines = [
           `# Conclusions, Impacts & Advisories for Cryptography Joint Statement of 2 Dec - Alex Greenland, 4 Dec 2026 (Updated: ${updatedDateShort})\n`,
           'From: https://alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026\n',
-          '## A2.2. Checklist for CISOs, developers and IT teams\n',
+          '## A2.2. Investigation Checklist for CISOs, developers and IT teams\n',
           `User-entered checklist exported: ${timestamp}\n`
         ]
 
@@ -927,7 +927,7 @@
               updated: updatedDateTimestamp,
             },
             document: {
-              title: 'A2.2. Checklist for CISOs, developers and IT teams',
+              title: 'A2.2. Investigation Checklist for CISOs, developers and IT teams',
               url: 'https://alexgreenland.com/articles/conclusions-impacts-advisories-cryptography-joint-statement-4-dec-2026/#s-a2.2',
               updated: updatedDateTimestamp,
             },
@@ -947,8 +947,8 @@
           const labelText = listItem.querySelector('label').innerText
 
           response.content.checklist.push({
-            label: labelText,
-            ticked: isChecked,
+            question: labelText,
+            answer: isChecked,
           })
         }
 
