@@ -345,6 +345,10 @@
           display: none;
         }
       }
+
+      #render-export-iframe {
+        display: none;
+      }
     </style>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKL3CJ604N"></script>
     <script>
@@ -484,6 +488,8 @@
 
       <div class="noprint">
         <button class="linkbutton noprint" onclick="window.print()">Print / Export as PDF</button>
+        &middot;
+        <button class="linkbutton noprint" onclick="exportChecklistImage('print')">Print Screenshot / Export as PDF</button>
         &middot;
         <button class="linkbutton noprint" onclick="exportChecklistImage('download')">Download Screenshot</button>
         &middot;
@@ -710,11 +716,12 @@
       </div>
 
     </div>
+    <iframe id="render-export-iframe"></iframe>
     <script>
       const updatedDate = '5 December 2026'
       const updatedDateShort = '5 Dec 2026'
       
-      const doExport = (data, callback) => {
+      const doImageExport = (data, callback) => {
         const { type, timestamp } = data
         
         const checklistContainer = document.querySelector('#checklist-container')
@@ -739,6 +746,9 @@
                   document.querySelector('#checklist-copy-screenshot').innerText = 'Copy Screenshot'
                 }, 2000)
               })
+            } else if (type === 'print') {
+              const url = URL.createObjectURL(blob)
+              document.querySelector('#render-export-iframe').srcdoc = `<!doctype html><html><body><img src="${url}" style="display:block;width:100%;height:100%;"><script>window.print()</script></body></html>`
             } else if (type === 'open') {
               const url = URL.createObjectURL(blob)
               window.open(url, '_blank')
@@ -785,7 +795,7 @@
         clearTimeout(window.copyScreenshotAnimationTimeout)
 
         window.exportTimeout = setTimeout(() => {
-          doExport({type, timestamp}, () => {
+          doImageExport({type, timestamp}, () => {
             for (const listItem of listItems) {
               listItem.querySelector('.tick').classList.add('hidden')
               listItem.querySelector('.no-tick').classList.add('hidden')
